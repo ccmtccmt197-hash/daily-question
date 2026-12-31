@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <meta name="description" content="讨论软件行业的长期复杂性，以及大语言模型如何改变软件生产、工程治理与验证的边界。">
+  <title>大语言模型能解决软件行业的长期难题吗？</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --surface-soft: #edf2f8;
+      --text: #172033;
+      --muted: #667085;
+      --line: #dde4ef;
+      --accent: #3659b7;
+      --accent-soft: #e9eefc;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111827;
+        --surface: #1b2434;
+        --surface-soft: #252f40;
+        --text: #edf2fa;
+        --muted: #abb7cc;
+        --line: #344158;
+        --accent: #91a9ff;
+        --accent-soft: #293651;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.8 -apple-system, BlinkMacSystemFont, "Segoe UI",
+        "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    .page {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 44px 24px 64px;
+    }
+
+    header {
+      margin-bottom: 28px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 18px;
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: 36px;
+      line-height: 1.3;
+    }
+
+    h2 {
+      margin: 38px 0 14px;
+      font-size: 24px;
+      line-height: 1.4;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+
+    p { margin: 8px 0 14px; }
+
+    .lead { color: var(--muted); font-size: 18px; }
+
+    .summary {
+      margin-top: 20px;
+      padding: 16px 18px;
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      background: var(--surface);
+    }
+
+    .toc, .grid, .limits-grid { display: grid; gap: 14px; }
+
+    .toc {
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      margin-top: 20px;
+    }
+
+    .toc a {
+      padding: 11px 13px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    .toc a:hover { border-color: var(--accent); }
+
+    .grid { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+
+    .card, .callout, table {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+
+    .card { padding: 18px 20px; }
+    .card p:last-child { margin-bottom: 0; }
+    .muted { color: var(--muted); font-size: 14px; }
+
+    .callout {
+      margin: 16px 0;
+      padding: 16px 18px;
+      background: var(--accent-soft);
+    }
+
+    ul, ol { margin: 8px 0 12px; padding-left: 24px; }
+    li { margin: 6px 0; }
+
+    table {
+      width: 100%;
+      margin: 16px 0;
+      border-collapse: collapse;
+      overflow: hidden;
+      font-size: 14px;
+    }
+
+    th, td {
+      padding: 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th { background: var(--surface-soft); }
+    tr:last-child td { border-bottom: none; }
+
+    .limits-grid { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+
+    footer {
+      margin-top: 42px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .page { padding: 28px 14px 44px; }
+      h1 { font-size: 29px; }
+      h2 { font-size: 21px; }
+      .lead { font-size: 16px; }
+      table { display: block; overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <a class="back-link" href="../../">← 返回博客首页</a>
+      <p class="eyebrow">软件工程 · AI 与复杂性</p>
+      <h1>大语言模型能解决软件行业的长期难题吗？</h1>
+      <p class="lead">
+        软件开发既要处理问题本身的复杂性，也要把理解转化为代码、协作流程和可验证的系统。
+        大语言模型正在降低部分实现成本，却没有让复杂软件自动变得简单。
+      </p>
+      <div class="summary">
+        LLM 显著降低了表达与局部实现的成本，但并未消除理解和治理成本。它让需求澄清、系统边界、验证与持续演进变得更加关键；没有约束时，低成本生成也可能加速技术债。
+      </div>
+      <nav class="toc" aria-label="文章目录">
+        <a href="#complexity">复杂性从哪里来</a>
+        <a href="#problems">五类长期难题</a>
+        <a href="#helps">AI 能改善什么</a>
+        <a href="#limits">AI 的边界</a>
+        <a href="#practice">工程实践的重心</a>
+      </nav>
+    </header>
+
+    <section id="complexity">
+      <h2>一、软件复杂性：问题本身与实现手段</h2>
+      <p>
+        软件工程的经典讨论常区分<strong>本质复杂性</strong>与<strong>偶然复杂性</strong>。前者来自业务规则、领域概念、状态和约束本身；后者来自表达、工具、环境和实现方式带来的额外负担。两者在真实项目里相互影响，很难截然分开。
+      </p>
+      <p>
+        大语言模型尤其擅长在现有语料和局部上下文中进行模式匹配、语言转换与内容生成，因此能降低一些表达和实现摩擦。但“更容易生成代码”不等于“更容易理解系统”：需求取舍、业务价值、跨模块约束和长期责任仍需要人和组织来处理。
+      </p>
+      <div class="callout">
+        <strong>一个重要区分：</strong>LLM 降低的是部分实现成本，不是自动降低理解、审查、集成与维护成本。生成更快，只有在结果可验证、可维护且符合目标时，才会转化为真正的交付效率。
+      </div>
+    </section>
+
+    <section id="problems">
+      <h2>二、软件行业长期面对的五类难题</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>1. 需求认知与定义失真</h3>
+          <p>业务方往往能描述痛点，却未必能直接给出完整、无歧义的规格。需求在业务、产品、设计、架构和开发之间传递时，语义会被压缩、补充或误解。</p>
+          <p class="muted">需求不是一次写完的文档，而是需要通过对话、原型、规则和反馈逐步澄清的假设。</p>
+        </article>
+        <article class="card">
+          <h3>2. 技术债与系统演进</h3>
+          <p>业务持续变化，时间压力下的局部修补、过时依赖和缺少维护的抽象，会让系统越来越难以理解和修改。早期知识流失后，代码的实际行为可能变成团队无人熟悉的“黑盒”。</p>
+          <p class="muted">技术债并非单纯的代码风格问题，也与优先级、架构选择和维护责任有关。</p>
+        </article>
+        <article class="card">
+          <h3>3. 协作与沟通摩擦</h3>
+          <p>团队越大，跨角色依赖、接口契约、排期协调和决策同步越重要。参与者增加会带来更多沟通路径，但实际成本还取决于团队边界、模块耦合和协作机制，并非所有项目都按固定公式增长。</p>
+        </article>
+        <article class="card">
+          <h3>4. 验证与长尾故障</h3>
+          <p>复杂系统的状态组合、并发交互和运行环境差异，使测试很难穷尽所有情况。测试覆盖有限并不代表测试无用，而是需要结合分层测试、监控、故障演练及对关键约束的验证。</p>
+        </article>
+        <article class="card">
+          <h3>5. 定制需求与产品化的张力</h3>
+          <p>企业客户可能有独特流程、历史数据和集成要求。若每个差异都变成专属分支，产品会逐步退化为高维护成本的定制项目；过度统一则可能不适合实际业务。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="helps">
+      <h2>三、LLM 能改善哪些环节</h2>
+      <p>当前较可靠的收益主要来自辅助性、可审查、边界相对清楚的工作。效果会受任务难度、代码库上下文、工具链和验证能力影响，不能简单外推为固定倍数的生产力提升。</p>
+      <table>
+        <thead>
+          <tr><th>环节</th><th>可能的帮助</th><th>仍需把关</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>局部实现</td>
+            <td>生成样板代码、常见 API 用法、查询语句和初始实现，降低查资料与起步成本。</td>
+            <td>需求是否正确、生成逻辑是否满足约束、依赖和安全风险是否可接受。</td>
+          </tr>
+          <tr>
+            <td>遗留系统理解</td>
+            <td>总结文件与调用关系、解释局部逻辑、协助整理文档和改动线索。</td>
+            <td>摘要可能遗漏上下文；必须与实际代码、测试和运行行为交叉核对。</td>
+          </tr>
+          <tr>
+            <td>需求沟通</td>
+            <td>把零散描述整理成用户场景、待确认问题、规则清单和验收条件。</td>
+            <td>谁的目标优先、如何取舍价值，以及现实流程是否真如描述所说。</td>
+          </tr>
+          <tr>
+            <td>测试与排错</td>
+            <td>提出异常输入和边界情况、生成测试草稿、解释常见错误信息。</td>
+            <td>测试是否覆盖重要风险；不能把测试数量或覆盖率误当成正确性证明。</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        因而，LLM 的价值更适合表述为：<strong>它压低了把意图表达为初版实现的门槛，也提升了检索、总结和探索的速度。</strong>它不是需求真相的来源，也不是代码正确性的担保人。
+      </p>
+    </section>
+
+    <section id="limits">
+      <h2>四、为什么这些难题不会被 AI 根除</h2>
+      <div class="limits-grid">
+        <article class="card">
+          <h3>价值判断仍需真实情境</h3>
+          <p>模型可以协助比较方案、整理用户反馈，却无法替组织决定该服务谁、牺牲什么、承担多大风险。若目标不清，生成能力只会更快地实现一个未经验证的目标。</p>
+        </article>
+        <article class="card">
+          <h3>局部答案不自动组成全局设计</h3>
+          <p>局部代码看起来合理，不代表它与数据模型、接口契约、权限边界和长期演进策略一致。代码生成越便宜，越需要控制重复实现、依赖扩散和未经审查的改动。</p>
+        </article>
+        <article class="card">
+          <h3>概率生成不等于不可用，但必须验证</h3>
+          <p>要区分模型输出的概率性与程序执行时的行为。LLM 可以帮助编写确定性系统；然而对于资金、医疗、工业控制等高影响场景，关键行为必须通过严格规格、类型约束、测试、审计或形式化方法等手段验证，不能依赖模型自信的回答。</p>
+        </article>
+        <article class="card">
+          <h3>组织协作与责任无法外包给模型</h3>
+          <p>数据孤岛、接口争议和排期冲突往往涉及权责、激励与资源分配。模型可以整理选项，但不能替人类达成利益妥协，也不能替组织承担生产事故的法律和职业责任。</p>
+        </article>
+      </div>
+      <div class="callout">
+        <strong>不要把确定性绝对化：</strong>传统软件也会受到并发、分布式故障、硬件和外部依赖影响。工程目标不是假设整个系统天然确定，而是明确关键状态转换、失败边界与一致性要求，并让这些要求可以检查和验证。
+      </div>
+    </section>
+
+    <section id="practice">
+      <h2>五、瓶颈上移之后，工程实践要做什么</h2>
+      <ol>
+        <li><strong>先澄清目标，再生成实现。</strong>把用户问题、业务规则、非目标和待确认假设显式写出，用示例和验收条件减少歧义。</li>
+        <li><strong>明确边界与约束。</strong>说明模块职责、数据所有权、接口契约、安全要求和不可违反的业务不变量，不让每个局部任务各自发明标准。</li>
+        <li><strong>让生成结果进入既有验证流程。</strong>执行代码评审、自动化测试、静态分析和依赖检查；高风险功能增加审计、回滚和人工审批。</li>
+        <li><strong>把维护成本纳入交付定义。</strong>关注可理解性、变更失败率、线上故障恢复、依赖治理与文档更新，而非只看生成速度和代码量。</li>
+        <li><strong>保留清楚的责任链。</strong>明确谁批准需求、谁审查关键改动、谁负责上线与事故响应。使用 AI 不应模糊这些责任。</li>
+      </ol>
+      <div class="summary">
+        <strong>结语：</strong>大语言模型正在改变软件的生产方式，但没有让软件工程的核心问题消失。它降低了部分实现摩擦，也把理解、架构、验证和治理的重要性推到了更显眼的位置。决定系统成败的，不是代码能否被快速生成，而是团队能否持续判断做什么、约束怎么做，并证明结果在真实环境中足够可靠。
+      </div>
+    </section>
+
+    <footer>
+      <p>软件工程 · 持续记录、持续整理</p>
+      <a class="back-link" href="../../">返回博客首页</a>
+    </footer>
+  </main>
+</body>
+</html>
