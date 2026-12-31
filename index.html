@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>用人机料法环理解软件工程</title>
+<style>
+  :root{
+    --bg:#f6f8fb; --card:#fff; --ink:#1b2437; --muted:#64708a;
+    --line:#e4e9f2; --soft:#f0f4fa; --accent:#3b5bdb;
+    --c1:#e8590c; --c2:#1971c2; --c3:#2b8a3e;
+    --c4:#7048e8; --c5:#0c8599; --c6:#c2255c;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#121722; --card:#1b2232; --ink:#e8edf7; --muted:#9aa7c0;
+      --line:#2d374c; --soft:#222b3d; --accent:#8ba4ff;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  .wrap{max-width:960px;margin:0 auto;padding:36px 20px 56px}
+  header{border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:28px}
+  h1{margin:0 0 8px;font-size:26px;letter-spacing:.3px}
+  .lead{margin:0;color:var(--muted)}
+  .quote{margin-top:14px;padding:10px 14px;background:var(--soft);
+    border-left:3px solid var(--accent);border-radius:0 6px 6px 0;font-size:14px}
+  h2{font-size:18px;margin:34px 0 14px;display:flex;align-items:center;gap:9px}
+  h2::before{content:"";width:4px;height:18px;background:var(--accent);border-radius:2px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+  .head{display:flex;gap:11px;align-items:flex-start;margin-bottom:10px}
+  .badge{flex:none;width:34px;height:34px;border-radius:8px;display:grid;place-items:center;
+    font-weight:700;font-size:17px;border:1.5px solid currentColor}
+  .b1{color:var(--c1);background:color-mix(in srgb,var(--c1) 12%,transparent)}
+  .b2{color:var(--c2);background:color-mix(in srgb,var(--c2) 12%,transparent)}
+  .b3{color:var(--c3);background:color-mix(in srgb,var(--c3) 12%,transparent)}
+  .b4{color:var(--c4);background:color-mix(in srgb,var(--c4) 12%,transparent)}
+  .b5{color:var(--c5);background:color-mix(in srgb,var(--c5) 12%,transparent)}
+  .b6{color:var(--c6);background:color-mix(in srgb,var(--c6) 12%,transparent)}
+  .card h3{margin:0;font-size:15px}
+  .sub{margin:2px 0 0;font-size:12px;color:var(--muted)}
+  ul{margin:0;padding-left:18px}
+  li{margin:4px 0;font-size:13.5px}
+  .risk{margin:10px 0 0;padding-top:9px;border-top:1px dashed var(--line);
+    font-size:12.5px;color:var(--muted)}
+  .risk b{color:var(--ink)}
+  /* 生产线 */
+  .line{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+  .row{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap;margin-bottom:10px}
+  .box{flex:1;min-width:130px;background:var(--soft);border:1px solid var(--line);
+    border-radius:8px;padding:9px 12px;font-size:13px}
+  .box b{display:block;font-size:13.5px;margin-bottom:2px}
+  .box span{color:var(--muted);font-size:12px}
+  .steps{display:flex;gap:8px;flex:3;min-width:300px;align-items:center}
+  .step{flex:1;background:var(--card);border:1px solid var(--line);border-radius:7px;
+    padding:14px 6px;text-align:center;font-size:13px;font-weight:600}
+  .arrow{color:var(--muted);font-size:15px}
+  .bar{background:var(--soft);border:1px solid var(--line);border-radius:8px;
+    padding:9px 12px;font-size:13px;margin-bottom:10px}
+  .bar b{color:var(--accent)}
+  .feedback{font-size:12.5px;color:var(--muted);margin-top:10px;text-align:center}
+  /* 鱼骨归因 */
+  .fish{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+  .fish div{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--accent);
+    border-radius:8px;padding:10px 12px;font-size:13px}
+  .fish b{display:block;margin-bottom:3px}
+  .fish span{color:var(--muted);font-size:12.5px}
+  /* 边界与表格 */
+  ol{margin:0;padding-left:20px}
+  ol li{margin:7px 0;font-size:14px}
+  table{width:100%;border-collapse:collapse;background:var(--card);
+    border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:13.5px}
+  th,td{padding:10px 13px;text-align:left;border-bottom:1px solid var(--line)}
+  th{background:var(--soft);font-weight:700}
+  tr:last-child td{border-bottom:none}
+  td:first-child{font-weight:700;white-space:nowrap}
+  footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);
+    text-align:center;color:var(--muted);font-size:13px}
+  @media(max-width:600px){.wrap{padding:24px 14px 40px}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>用人机料法环（5M1E）理解软件工程</h1>
+  <p class="lead">把软件交付还原成一条可拆解、可管控、可追溯质量问题的「生产线」</p>
+  <div class="quote">软件工程就是管好「人用机、按法加工料、在环中交付、以测闭环」这六件事，并让它们形成越来越快的反馈循环。</div>
+</header>
+
+<h2>一、六要素映射总览</h2>
+<div class="grid">
+
+  <div class="card">
+    <div class="head"><span class="badge b1">人</span><div>
+      <h3>人 · 团队与干系人</h3><p class="sub">制造类比：操作工技能、培训与责任心</p></div></div>
+    <ul>
+      <li>交付角色：产品、架构师、开发、测试、运维/SRE、项目经理</li>
+      <li>需求侧：业务方、客户与终端用户的参与度即质量输入</li>
+      <li>能力建设：技能矩阵、代码评审、知识沉淀与「巴士因子」</li>
+      <li>Brooks 定律：向延期项目加人可能更慢，沟通成本近似 n(n−1)/2</li>
+    </ul>
+    <p class="risk"><b>典型失效：</b>需求理解偏差、关键人离职、单点知识依赖、疲劳致错</p>
+  </div>
+
+  <div class="card">
+    <div class="head"><span class="badge b2">机</span><div>
+      <h3>机 · 工具链与基础设施</h3><p class="sub">制造类比：机床精度、工装与自动化产线</p></div></div>
+    <ul>
+      <li>开发装备：IDE、编译器、调试与性能剖析、AI 编码助手</li>
+      <li>协同版本：Git、代码托管与评审、需求/缺陷管理</li>
+      <li>自动化产线：CI/CD 流水线、制品库、容器与云平台、IaC</li>
+      <li>观测设备：监控告警、日志链路追踪、APM</li>
+    </ul>
+    <p class="risk"><b>典型失效：</b>「我机器上能跑」、环境漂移、构建过慢、测试环境缺失</p>
+  </div>
+
+  <div class="card">
+    <div class="head"><span class="badge b3">料</span><div>
+      <h3>料 · 需求、数据与代码资产</h3><p class="sub">制造类比：来料规格与批次质量（GIGO）</p></div></div>
+    <ul>
+      <li>需求料：业务目标、用户故事、验收标准</li>
+      <li>数据料：主数据、测试数据、数据字典与口径</li>
+      <li>代码料：存量代码、框架与技术债</li>
+      <li>依赖料：开源库、SDK、第三方 API、镜像（版本锁定 / SBOM）</li>
+    </ul>
+    <p class="risk"><b>典型失效：</b>需求歧义返工、依赖漏洞或停服、生产数据泄露</p>
+  </div>
+
+  <div class="card">
+    <div class="head"><span class="badge b4">法</span><div>
+      <h3>法 · 过程、架构与规范</h3><p class="sub">制造类比：SOP、工序卡与工艺参数</p></div></div>
+    <ul>
+      <li>过程层：瀑布、迭代、Scrum/Kanban、DevOps、阶段门禁</li>
+      <li>工程层：需求建模、架构设计、编码规范、重构</li>
+      <li>质量层：测试金字塔、代码评审、灰度/蓝绿发布与回滚</li>
+      <li>改进层：复盘、根因分析、CMMI / ISO 9001</li>
+    </ul>
+    <p class="risk"><b>典型失效：</b>无验收标准、跳过评审直接全量、流程流于形式</p>
+  </div>
+
+  <div class="card">
+    <div class="head"><span class="badge b5">环</span><div>
+      <h3>环 · 组织文化与运行环境</h3><p class="sub">制造类比：温湿度、洁净度与现场秩序</p></div></div>
+    <ul>
+      <li>技术环境：开发/测试/预发/生产一致性与上下游依赖</li>
+      <li>合规约束：等保、数据保护、行业监管</li>
+      <li>业务约束：预算工期、大促与财报窗口、技术生态</li>
+      <li>团队文化：是否鼓励暴露问题、非追责复盘</li>
+    </ul>
+    <p class="risk"><b>典型失效：</b>环境不一致、赶工压缩测试、冻结期违规上线</p>
+  </div>
+
+  <div class="card">
+    <div class="head"><span class="badge b6">测</span><div>
+      <h3>测 · 测试、度量与质量门禁</h3><p class="sub">制造类比：首件检验、巡检与量具校准</p></div></div>
+    <ul>
+      <li>交付前：单元/集成/端到端测试、静态与安全扫描、评审</li>
+      <li>交付后：可观测性、SLO 与错误预算、告警响应</li>
+      <li>度量：缺陷密度、覆盖率、DORA 四项（前置时间/失败率/MTTR）</li>
+      <li>定位：嵌在每道工序上的门禁，而非最后一道工序</li>
+    </ul>
+    <p class="risk"><b>典型失效：</b>只靠上线前集中测试、无监控告警、指标不驱动改进</p>
+  </div>
+
+</div>
+
+<h2>二、生产线如何运转</h2>
+<div class="line">
+  <div class="row">
+    <div class="box"><b style="color:var(--c1)">人</b><span>团队作业与评审</span></div>
+    <div class="box"><b style="color:var(--c2)">机</b><span>工具链与自动化</span></div>
+  </div>
+  <div class="row">
+    <div class="box" style="flex:.8"><b style="color:var(--c3)">料 · 输入</b><span>需求 / 数据 / 依赖 / 存量代码</span></div>
+    <div class="steps">
+      <div class="step">需求确认</div><span class="arrow">→</span>
+      <div class="step">架构设计</div><span class="arrow">→</span>
+      <div class="step">编码构造</div><span class="arrow">→</span>
+      <div class="step">发布交付</div>
+    </div>
+    <div class="box" style="flex:.8"><b style="color:var(--c4)">产出</b><span>可靠的软件服务与持续价值</span></div>
+  </div>
+  <div class="bar"><b>测</b> · 评审 / 自动化测试 / 静态扫描 / 发布门禁 / 度量 —— 贯穿每道工序</div>
+  <div class="bar"><b>环</b> · 开发·测试·生产环境 / 组织文化 / 合规法规 / 成本与业务节奏 / 技术生态</div>
+  <div class="feedback">线上反馈、缺陷与需求变更 → 回流为下一轮迭代的「料」</div>
+</div>
+
+<h2>三、实战：用 5M1E 做事故根因分析</h2>
+<p class="lead" style="margin-bottom:12px">场景：大促期间一次发布导致订单服务不可用 20 分钟，按六维排查而非只问「谁写错了」。</p>
+<div class="fish">
+  <div style="border-top-color:var(--c1)"><b>人</b><span>值班对回滚脚本不熟</span></div>
+  <div style="border-top-color:var(--c2)"><b>机</b><span>预发与生产配置漂移</span></div>
+  <div style="border-top-color:var(--c3)"><b>料</b><span>第三方依赖版本变更</span></div>
+  <div style="border-top-color:var(--c4)"><b>法</b><span>无灰度，直接全量发布</span></div>
+  <div style="border-top-color:var(--c5)"><b>环</b><span>大促峰值叠加赶工</span></div>
+  <div style="border-top-color:var(--c6)"><b>测</b><span>回归漏测高并发路径</span></div>
+</div>
+
+<h2>四、类比的边界</h2>
+<ol>
+  <li><b>设计与制造合一</b>：软件每次交付几乎都是一次新设计，复制边际成本趋近于零。</li>
+  <li><b>「料」会自己变异</b>：需求随认知加深变化，管理重点是可控地吸收变更，而非强行冻结。</li>
+  <li><b>无物理磨损却会腐化</b>：技术债、依赖过期、外部接口变更让软件失效，维护的本质是对抗熵增。</li>
+  <li><b>缺陷不可见、因果非线性</b>：一行配置可引发全站故障，必须靠自动化检验与可观测性把不可见变可见。</li>
+</ol>
+<p class="lead" style="margin-top:12px">制造业用 5M1E 重在「减少变异、稳定复现」；软件工程则升级为「在持续变化中快速反馈、可控演进」。</p>
+
+<h2>五、一览总结</h2>
+<table>
+  <thead><tr><th>要素</th><th>软件工程对应</th><th>核心管理抓手</th></tr></thead>
+  <tbody>
+    <tr><td>人</td><td>团队与干系人</td><td>角色分工、能力矩阵、代码评审、知识沉淀</td></tr>
+    <tr><td>机</td><td>工具链与基础设施</td><td>Git、CI/CD、云与容器、IDE、监控平台</td></tr>
+    <tr><td>料</td><td>需求、数据、代码与依赖</td><td>需求评审、数据治理、版本锁定、SBOM</td></tr>
+    <tr><td>法</td><td>过程、架构与规范</td><td>敏捷/DevOps、设计方法、编码规范、灰度回滚</td></tr>
+    <tr><td>环</td><td>技术环境与组织约束</td><td>环境一致性、合规管控、文化与非追责复盘</td></tr>
+    <tr><td>测</td><td>测试、度量与质量门禁</td><td>自动化金字塔、静态扫描、DORA 指标、SLO</td></tr>
+  </tbody>
+</table>
+
+<footer>人用机 · 按法加工料 · 在环中交付 · 以测闭环</footer>
+
+</div>
+</body>
+</html>
